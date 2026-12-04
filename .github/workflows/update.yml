@@ -29,7 +29,17 @@ jobs:
           pip install openpyxl playwright
           python -m playwright install --with-deps chromium
 
+      - name: Debug page
+        env:
+          PRICING: ${{ secrets.PRICING }}
+        run: python scripts/debug_fetch.py "$RUNNER_TEMP/dbg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dbg
+          path: ${{ runner.temp }}/dbg
+          retention-days: 1
       - name: Download price list
+        if: false
         env:
           PRICING: ${{ secrets.PRICING }}
         run: |
@@ -40,11 +50,13 @@ jobs:
           test -s "$RUNNER_TEMP/pricelist.xlsx"
 
       - name: Build data.json and meta.json
+        if: false
         env:
           PRICING: ${{ secrets.PRICING }}
         run: python scripts/update.py "$RUNNER_TEMP/pricelist.xlsx" .
 
       - name: Publish
+        if: false
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
