@@ -26,4 +26,4 @@ with sync_playwright() as p:
     json.dump(info, open(f'{out}/info.json', 'w'), ensure_ascii=False, indent=1)
     open(f'{out}/responses.txt', 'w').write('\n'.join(log))
     b.close()
-print(json.dumps({k: info[k] for k in ('final', 'title')}, ensure_ascii=False))
+print(json.dumps(info, ensure_ascii=False, indent=1)); print("\n".join(sorted(set(log))))
