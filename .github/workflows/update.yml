@@ -1,9 +1,10 @@
 name: Daily price list update
 
+# Daily schedule turned off on 5.12.2026: since 3.12 HUBX no longer lets a guest download the Excel
+# price list, so this run always failed. The site is now updated by the daily task on the owner's
+# computer, which reads the HUBX "All Laptops" page and runs scripts/from_laptops.py.
 on:
-  schedule:
-    - cron: '43 7 * * *'   # every day ~09:43 Israel winter time (GitHub may start it a few minutes late)
-  workflow_dispatch: {}      # "Run workflow" button for a manual update
+  workflow_dispatch: {}      # manual run, only if the Excel download ever works again
 
 permissions:
   contents: write
